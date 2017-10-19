@@ -14,11 +14,11 @@ Open a Terminal and run the following commands:
 
 `cd [path/where/you/want/to/clone]`
 
-`git clone https://github.com/Radu-Raicea/ApolloStore.git`
+`git clone https://github.com/Radu-Raicea/Dockerized-Flask.git`
 
 ### Build App
 
-`cd ApolloStore`
+`cd Dockerized-Flask`
 
 `docker-compose up --build`
 
