@@ -7,17 +7,17 @@ https://coverage.readthedocs.io/en/coverage-4.4.1/
 ```
 
 ### Creating tests
-Every test file should come in pairs: a base file and the file containing the tests. An exception to that is the 'test_configs.py' because it is very simple.
-
 Multiple test files are used to group the unit tests together (authentication tests, database manipulation tests, etc.)
 
-Example of a base test file named `base_website.py`:
+The tests are written in files starting with `test_`. An example of a test file is `test_website.py`:
 ```
-from flask_testing import TestCase
-from project import create_app, logger
-import os
 import logging
+import os
+import unittest
 
+from flask_testing import TestCase
+
+from project import create_app, logger
 
 # Creates a new instance of the Flask application. The reason for this
 # is that we can't interrupt the application instance that is currently
@@ -25,12 +25,13 @@ import logging
 app = create_app()
 
 
-# Class defining our setup for this test group.
-class BaseTestCase(TestCase):
+class TestWebsite(TestCase):
 
-    # Instructs Flask to run these commands when we request this group of tests
-    # to be run.
     def create_app(self):
+        """
+        Instructs Flask to run these commands when we request this group of tests to be run.
+        """
+        
         # Sets the configuration of the application to 'TestingConfig' in order
         # that the tests use db_test, not db_dev or db_prod.
         app.config.from_object('config.TestingConfig')
@@ -41,34 +42,24 @@ class BaseTestCase(TestCase):
 
         return app
 
-    # Defines what should be done before every single test in this test group.
     def setUp(self):
+        """Defines what should be done before every single test in this test group."""
         pass
 
-    # Defines what should be done after every single test in this test group.
     def tearDown(self):
+        """Defines what should be done after every single test in this test group."""
         pass
-```
 
-The tests themselves are written in a second file starting with `test_`. An example of a test file is `test_website.py`:
-```
-import unittest
-from tests.base_website import BaseTestCase
-
-
-# This class inherits from the base class in 'base_website.py', in order to
-# get the create_app, setUp and tearDown methods.
-class TestWebsite(BaseTestCase):
-
-    # Every single test in this test group should be defined as a method of this class.
     def test_index_page_successful(self):
+        """
+        Every single test in this test group should be defined as a method of this class.
+
+        The methods should be named as follows: test_<name_of_test>
+        """
+        
         with self.client:
-            # Pings the '/' endpoint.
             response = self.client.get('/')
-
-            # Asserts that the HTTP status code of the response is 200.
             self.assertEqual(response.status_code, 200)
-
 
 # Runs the tests.
 if __name__ == '__main__':
